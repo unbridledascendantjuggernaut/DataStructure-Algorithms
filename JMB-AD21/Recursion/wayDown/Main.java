@@ -190,7 +190,6 @@ class Main {
   }
 
   // Get all maze paths if only right and down step with jumps allowed - Q.141
-  pu
 
   public static void main(String[] args) {
 
