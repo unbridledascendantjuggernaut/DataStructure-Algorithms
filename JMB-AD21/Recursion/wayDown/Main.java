@@ -1,7 +1,7 @@
 
 // Recursion on the way down
 import java.util.ArrayList;
-import java.util.Scanner; // package for taking any classes wrapper input's out of 8 anyone:
+// import java.util.Scanner; // package for taking any classes wrapper input's out of 8 anyone:
 
 class Main {
 
@@ -191,23 +191,44 @@ class Main {
 
   // Get all maze paths if only right and down step with jumps allowed - Q.141
 
+  public static ArrayList<String> getMazePathsWithJumps(int sr, int sc, int dr, int dc) {
+    if (sr == dr && sc == dc) {
+      ArrayList<String> baseAns = new ArrayList<>();
+      baseAns.add("");
+      return baseAns;
+    }
+
+    ArrayList<String> allPaths = new ArrayList<>();
+
+    // horizontal jumps
+    for (int jump = 1; jump <= dc - sc; jump++) {
+      ArrayList<String> pathsAfterHJump = getMazePathsWithJumps(sr, sc + jump, dr, dc);
+
+      for (String path : pathsAfterHJump) {
+        allPaths.add("h" + jump + path);
+      }
+    }
+
+    // vertical jumps
+    for (int jump = 1; jump <= dr - sr; jump++) {
+      ArrayList<String> pathsAfterVJump = getMazePathsWithJumps(sr + jump, sc, dr, dc);
+
+      for (String path : pathsAfterVJump) {
+        allPaths.add("v" + jump + path);
+      }
+    }
+
+    return allPaths;
+  }
+
+  
   public static void main(String[] args) {
-
-    Scanner scn = new Scanner(System.in);
-
-    // System.out.println("Enter the String as per you want's here: ");
-    // String str = scn.next();
-
-    // ArrayList<String> ans = getSubSequence(str);
-    // ArrayList<String> ans = getKPC(str);
+    // ArrayList<String> ans = getSubsequences("abc");
+    // ArrayList<String> ans = getKeypadCombinations("789");
     // ArrayList<String> ans = getStairPaths(4);
-    printMazePaths(0,0,1,2,"");
+    // ArrayList<String> ans = getMazePaths(0,0,2,2);
+    ArrayList<String> ans = getMazePathsWithJumps(0, 0, 2, 2);
 
-    // for print ans:
-    // for (int i = 0; i < ans.size(); i++) {
-    //   System.out.print(ans.get(i) + ", ");
-    // }
-
-    scn.close();
+    System.out.println(ans);
   }
 }
